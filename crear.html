@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Crear figura</title>
+</head>
+<body>
+
+<h2>Crear Nueva figura</h2>
+
+<form id="formCrear">
+  <input type="text" id="numero_base" placeholder="Numero Base" required><br><br>
+  <input type="text" id="figura" placeholder="Figura" required><br><br>
+
+  <select id="estado">
+    <option value="STOCK">STOCK</option>
+    <option value="ALQUILADO">ALQUILADO</option>
+    <option value="MANTENIMIENTO">MANTENIMIENTO</option>
+  </select><br><br>
+
+  <input type="text" id="localidad" placeholder="Localidad"><br><br>
+  <input type="text" id="direccion" placeholder="Direccion"><br><br>
+  <input type="text" id="negocio" placeholder="Negocio"><br><br>
+  <input type="text" id="cliente" placeholder="Cliente"><br><br>
+  <input type="text" id="cc" placeholder="Cedula"><br><br>
+  <input type="text" id="telefono" placeholder="Telefono"><br><br>
+
+  <button type="submit">Guardar</button>
+  <button type="button" onclick="volver()">Cancelar</button>
+</form>
+
+<script src="crear.js"></script>
+
+</body>
+</html>

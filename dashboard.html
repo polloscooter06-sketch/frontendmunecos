@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<meta name="theme-color" content="#2c3e50">
+<link rel="manifest" href="manifest.json">
+  <h2>Inventario Figuras</h2>
+
+  <button onclick="abrirModalCrear()">➕ Nuevo Muñeco</button>
+  <select id="filtroEstado"> onchange="cargarMunecos()"
+    <option value="">Todos</option>
+    <option value="STOCK">STOCK</option>
+    <option value="ALQUILER">ALQUILER</option> <!-- 🔥 CORREGIDO -->
+    <option value="MANTENIMIENTO">MANTENIMIENTO</option>
+    <option value="VENDIDO">VENDIDO</option>
+  </select>
+  <input 
+  type="search" 
+  id="buscarBase" 
+  placeholder="Buscar por número base"
+  oninput="cargarMunecos()"
+  >
+  <div id="modalCrear" style="display:none; background:#00000088; position:fixed; top:0; left:0; width:100%; height:100%;">
+  <div style="background:white; padding:20px; margin:80px auto; width:320px;">
+
+    <h3>Crear Figura</h3>
+
+    <input type="text" id="crear_numero_base" placeholder="Numero Base"><br><br>
+    <input type="text" id="crear_figura" placeholder="Figura"><br><br>
+
+    <select id="crear_estado" onchange="toggleCrearCampos()">
+      <option value="STOCK">STOCK</option>
+      <option value="ALQUILER">ALQUILER</option>
+      <option value="MANTENIMIENTO">MANTENIMIENTO</option>
+    </select>
+
+    <br><br>
+
+    <div id="crearCamposAlquiler" style="display:none;">
+      <input type="text" id="crear_localidad" placeholder="Localidad"><br><br>
+      <input type="text" id="crear_direccion" placeholder="Direccion"><br><br>
+      <input type="text" id="crear_negocio" placeholder="Negocio"><br><br>
+      <input type="text" id="crear_cliente" placeholder="Cliente"><br><br>
+      <input type="text" id="crear_cc" placeholder="Cedula"><br><br>
+      <input type="text" id="crear_telefono" placeholder="Telefono"><br><br>
+    </div>
+
+    <br>
+
+    <button onclick="crearMuneco()">Guardar</button>
+    <button onclick="cerrarModalCrear()">Cancelar</button>
+
+  </div>
+</div>
+
+  <br><br>
+
+  <hr>
+
+  <table border="1" width="100%" id="tablaMunecos">
+    <thead>
+      <tr>
+        <th>N° Base</th>
+        <th>Figura</th>
+        <th>Estado</th>
+        <th>Cliente</th>
+        <th>Localidad</th>
+        <th>Negocio</th>
+        <th>Pendientes</th>
+        <th>Último Recaudo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody id="lista">
+    </tbody>
+  </table>
+  <div id="listaCards"></div>
+  <!-- 🔥 MODAL (AHORA DENTRO DEL BODY) -->
+  <div id="modalEstado" style="display:none; background:#00000088; position:fixed; top:0; left:0; width:100%; height:100%;">
+    <div style="background:white; padding:20px; margin:80px auto; width:320px;">
+      
+      <h3>Cambiar Estado</h3>
+
+      <select id="nuevo_estado" onchange="toggleCamposEstado()">
+        <option value="STOCK">STOCK</option>
+        <option value="ALQUILER">ALQUILER</option> <!-- 🔥 CORREGIDO -->
+        <option value="MANTENIMIENTO">MANTENIMIENTO</option>
+        <option value="VENDIDO">VENDIDO</option>
+      </select>
+
+      <!-- 🔵 CAMPOS ALQUILER -->
+      <div id="camposAlquiler" style="display:none; margin-top:15px;">
+
+        <input type="text" id="modal_localidad" placeholder="Localidad"><br><br>
+        <input type="text" id="modal_direccion" placeholder="Direccion"><br><br>
+        <input type="text" id="modal_negocio" placeholder="Negocio"><br><br>
+        <input type="text" id="modal_cliente" placeholder="Cliente"><br><br>
+        <input type="text" id="modal_cc" placeholder="Cedula"><br><br>
+        <input type="text" id="modal_telefono" placeholder="Telefono"><br><br>
+
+      </div>
+
+      <!-- 🟠 CAMPOS MANTENIMIENTO -->
+      <div id="camposMantenimiento" style="display:none; margin-top:15px;">
+        <input type="text" id="modal_pendientes" placeholder="Pendientes"><br><br>
+      </div>
+
+      <button type="button" onclick="confirmarCambioEstado()">Guardar</button>
+      <button type="button" onclick="cerrarModalEstado()">Cancelar</button>
+
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>
