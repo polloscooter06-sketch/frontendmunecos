@@ -246,7 +246,9 @@ async function registrarRecaudo(id) {
 
 // 🔹 Inicializar
 cargarMunecos();
-
+setInterval(() => {
+  fetch("https://tu-backend.onrender.com/ping");
+}, 10 * 60 * 1000);
 
 
 // 📱 Registrar Service Worker (modo app)
