@@ -1,4 +1,4 @@
-const API_URL = "https://backendmunecos-1.onrender.com/";
+const API_URL = "https://backendmunecos-1.onrender.com";
 
 async function login() {
   const username = document.getElementById("username").value;

@@ -1,4 +1,4 @@
-const API_URL = "https://backendmunecos-1.onrender.com/";
+const API_URL = "https://backendmunecos-1.onrender.com";
 const token = localStorage.getItem("token");
 
 document.getElementById("formUsuario").addEventListener("submit", async (e) => {
